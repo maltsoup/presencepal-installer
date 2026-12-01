@@ -148,7 +148,7 @@ if not "%CODE%"=="0" (
 )
 exit /b %CODE%
 `;
-await writeFile(join(stage, "Install PresencePal.cmd"), windowsInstaller);
+await writeFile(join(stage, "Install PresencePal.cmd"), windowsInstaller.replace(/\n/g, "\r\n"));
 
 const macInstaller = `#!/bin/sh
 # Double-clickable macOS launcher. The package must sit next to this file.
