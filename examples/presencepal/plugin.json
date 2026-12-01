@@ -1,0 +1,26 @@
+{
+    "schema": 1,
+    "id": "presencepal",
+    "name": "PresencePal",
+    "pluginName": "PresencePal",
+    "version": "1.0.0",
+    "description": "Set your Discord game activity to any game Discord can detect, including mobile games.",
+    "author": "foxmanhwa (original), TestCord port",
+    "license": "MIT",
+    "homepage": "https://github.com/foxmanhwa/presencepal",
+    "entry": "index.tsx",
+    "styles": "styles.css",
+    "compatibility": {
+        "vencord": ">=1.0.0",
+        "equicord": ">=1.0.0",
+        "testcord": ">=1.0.0",
+        "mallcord": ">=1.0.0"
+    },
+    "permissions": [
+        "discord-api",
+        "settings",
+        "storage",
+        "network",
+        "theme"
+    ]
+}

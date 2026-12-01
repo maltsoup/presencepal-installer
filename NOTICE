@@ -1,0 +1,9 @@
+dcplugin is licensed under GPL-3.0-or-later (see LICENSE).
+
+The bundled PresencePal plugin source in examples/presencepal is a port of
+https://github.com/foxmanhwa/presencepal by foxmanhwa, used under the MIT
+License. The original project's copyright and permission notice apply to that
+plugin source.
+
+PresencePal and dcplugin are unofficial community tools. Discord, Vencord,
+Equicord, TestCord and MallCord are not affiliated with this repository.

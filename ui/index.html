@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>dcplugin installer</title>
+    <link rel="icon" href="/favicon.svg">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                    <path d="M16 3 27 9.5v13L16 29 5 22.5v-13L16 3Z" stroke="currentColor" stroke-width="1.6"/>
+                    <path d="m10.5 16 3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div>
+                <h1>dcplugin</h1>
+                <p>Local package installer</p>
+            </div>
+        </div>
+        <div class="top-status" id="topStatus">
+            <span class="status-dot"></span>
+            <span>Connecting…</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-copy">
+                <div class="eyebrow">One file. Any Vencord fork.</div>
+                <h2>Install a Discord mod plugin <span>without touching a terminal.</span></h2>
+                <p>
+                    Drop a <code>.dcplugin</code> package below. dcplugin checks its integrity, reviews what it
+                    contains, then rebuilds your mod with the plugin included.
+                </p>
+            </div>
+            <div class="host-strip" id="hostStrip" aria-label="Detected mods"></div>
+        </section>
+
+        <div class="layout">
+            <section class="panel source-panel">
+                <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose a .dcplugin file">
+                    <div class="drop-icon" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" fill="none">
+                            <path d="M24 32V10m0 0-8 8m8-8 8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M10 30v5a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3>Drop your <code>.dcplugin</code></h3>
+                    <p>or <button type="button" class="link-button" id="browseBtn">browse for a file</button></p>
+                    <div class="drop-meta">
+                        <span>ZIP container</span>
+                        <span aria-hidden="true">·</span>
+                        <span>Checked before install</span>
+                    </div>
+                </div>
+
+                <div id="packageView" class="package hidden"></div>
+            </section>
+
+            <aside class="panel install-panel">
+                <div class="panel-head">
+                    <div>
+                        <div class="eyebrow">Step 2</div>
+                        <h3>Choose a mod</h3>
+                    </div>
+                    <span class="pill" id="discordPill">checking…</span>
+                </div>
+
+                <div id="hostChoices" class="host-choices">
+                    <div class="skeleton"></div>
+                    <div class="skeleton"></div>
+                </div>
+
+                <div id="discordPath" class="discord-path">Looking for Discord…</div>
+
+                <label class="field" for="sourceDir">
+                    <span>Source directory <em>optional</em></span>
+                    <input id="sourceDir" type="text" autocomplete="off" spellcheck="false" placeholder="auto-detect">
+                </label>
+
+                <label class="check hidden" id="nativeRow">
+                    <input type="checkbox" id="allowNative">
+                    <span>
+                        <strong>Allow native code</strong>
+                        <small>This package runs code in Discord's main process. Only install it if you trust the author.</small>
+                    </span>
+                </label>
+
+                <label class="check hidden" id="unverifiedRow">
+                    <input type="checkbox" id="allowUnverified">
+                    <span>
+                        <strong>Install without integrity data</strong>
+                        <small>This package was not created by <code>dcplugin pack</code>, so its files cannot be checked for corruption.</small>
+                    </span>
+                </label>
+
+                <button type="button" class="primary" id="installBtn" disabled>
+                    <span>Rebuild &amp; install</span>
+                </button>
+                <p class="hint" id="installHint">Close Discord first. A build usually takes 2–5 minutes.</p>
+
+                <div id="jobView" class="job hidden">
+                    <div class="job-head">
+                        <span id="jobLabel">Working…</span>
+                        <span id="jobStatus" class="job-status running">running</span>
+                    </div>
+                    <pre id="jobLog" aria-live="polite"></pre>
+                </div>
+
+                <div id="resultBanner" class="banner hidden"></div>
+            </aside>
+        </div>
+
+        <section class="panel installed-panel">
+            <div class="panel-head">
+                <div>
+                    <div class="eyebrow">Your library</div>
+                    <h3>Installed packages</h3>
+                </div>
+                <button type="button" class="ghost" id="refreshBtn">Refresh</button>
+            </div>
+            <div id="installedList" class="installed-list">
+                <div class="empty">Nothing installed through dcplugin yet.</div>
+            </div>
+        </section>
+
+        <footer>
+            <p>
+                dcplugin runs locally on <code>127.0.0.1</code> and never uploads your files.
+                Third-party client mods carry a Discord ToS and account risk.
+            </p>
+        </footer>
+    </main>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+    <input id="fileInput" type="file" accept=".dcplugin,application/zip" hidden>
+    <script src="/app.js"></script>
+</body>
+</html>
