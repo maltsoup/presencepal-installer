@@ -53,11 +53,11 @@ The quickest path is to use the release ZIP above. If you have the installer
 source instead, start it directly:
 
 ```sh
-bin/dcplugin ~/Downloads/PresencePal-1.0.0.dcplugin
+bin/dcplugin ~/Downloads/PresencePal-1.1.0.dcplugin
 ```
 
 ```bat
-bin\dcplugin.cmd %USERPROFILE%\Downloads\PresencePal-1.0.0.dcplugin
+bin\dcplugin.cmd %USERPROFILE%\Downloads\PresencePal-1.1.0.dcplugin
 ```
 
 Any of these starts a local page in your browser. Drop in the package if it is
@@ -83,7 +83,7 @@ powershell -ExecutionPolicy Bypass -File bin\install-file-association.ps1
 You can also do the same from a terminal:
 
 ```sh
-bin/dcplugin install PresencePal-1.0.0.dcplugin
+bin/dcplugin install PresencePal-1.1.0.dcplugin
 ```
 
 On Windows use `bin\dcplugin.cmd` in place of `bin/dcplugin`. The CLI prints the
@@ -91,16 +91,16 @@ package details and asks before changing anything. Useful flags:
 
 ```sh
 # Preview the source, build and deploy paths without touching anything
-bin/dcplugin install PresencePal-1.0.0.dcplugin --dry-run
+bin/dcplugin install PresencePal-1.1.0.dcplugin --dry-run
 
 # Pick a mod explicitly
-bin/dcplugin install PresencePal-1.0.0.dcplugin --host equicord
+bin/dcplugin install PresencePal-1.1.0.dcplugin --host equicord
 
 # Use an existing mod checkout
-bin/dcplugin install PresencePal-1.0.0.dcplugin --host vencord --source ~/Vencord
+bin/dcplugin install PresencePal-1.1.0.dcplugin --host vencord --source ~/Vencord
 
 # Do the build but do not deploy or patch Discord
-bin/dcplugin install PresencePal-1.0.0.dcplugin --host vencord --build-only
+bin/dcplugin install PresencePal-1.1.0.dcplugin --host vencord --build-only
 ```
 
 Close Discord completely before a real install. If Windows keeps Discord in the
@@ -213,8 +213,8 @@ MyPlugin/
 Pack it:
 
 ```sh
-bin/dcplugin pack examples/presencepal -o dist/presencepal-1.0.0.dcplugin
-bin/dcplugin inspect dist/presencepal-1.0.0.dcplugin
+bin/dcplugin pack examples/presencepal -o dist/presencepal-1.1.0.dcplugin
+bin/dcplugin inspect dist/presencepal-1.1.0.dcplugin
 ```
 
 `pack` writes a sorted list of payload paths and per-file SHA-256 hashes into
@@ -272,7 +272,7 @@ Build the distributable ZIP and update the checksums with:
 node scripts/release.mjs
 ```
 
-Attach `dist/presencepal-1.0.0.dcplugin`, `dist/dcplugin-0.1.0.zip`, and
+Attach `dist/presencepal-1.1.0.dcplugin`, `dist/dcplugin-0.2.0.zip`, and
 `dist/SHA256SUMS` to a GitHub release.
 
 ## Security

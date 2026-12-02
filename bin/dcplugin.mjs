@@ -515,7 +515,7 @@ async function version() {
 }
 
 function help() {
-    console.log(`dcplugin ${"0.1.0"} - install .dcplugin packages into Discord client mods
+    console.log(`dcplugin ${"0.2.0"} - install .dcplugin packages into Discord client mods
 
 Usage:
   dcplugin pack <dir> [-o file.dcplugin]
